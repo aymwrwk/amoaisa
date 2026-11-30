@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 
@@ -204,47 +203,111 @@
 
   }
   
-  /* TEMA BRANCO - PEDIDO DE NAMORO */
+  /* =====================================================
+     TEMA CLARO - PEDIDO DE NAMORO E CONTADOR
+     ===================================================== */
 
-  html:not(.dark) .pedido-namoro {
-    background: rgba(0, 0, 0, 0.92);
-    border-color: black;
-    box-shadow: 8px 8px 0px #E9D5FF;
+  /* Fundo rosa claro para os containers */
+  html:not(.dark) .pedido-namoro,
+  html:not(.dark) .contador-namoro {
+    background: #FCE7F3; /* Rosa claro */
+    border-color: #333; /* Borda escura */
+    box-shadow: 8px 8px 0px #E9D5FF; /* Mantém a sombra roxa */
+    color: #333;
   }
 
-  html:not(.dark) .pedido-titulo {
-    color: white;
+  /* Textos gerais mais escuros */
+  html:not(.dark) .pedido-titulo,
+  html:not(.dark) .pedido-texto,
+  html:not(.dark) .pedido-resultado p,
+  html:not(.dark) .contador-tempo-total,
+  html:not(.dark) .contador-dias-numero {
+    color: #1a1a1a;
   }
 
-  html:not(.dark) .pedido-texto {
-    color: white;
+  /* Destaques em roxo escuro / rosa escuro */
+  html:not(.dark) .pedido-numero,
+  html:not(.dark) .pedido-pergunta,
+  html:not(.dark) .pedido-resultado h2,
+  html:not(.dark) .contador-tempo-total {
+    color: #7E22CE; /* Roxo escuro */
   }
 
-  html:not(.dark) .pedido-pergunta {
-    color: white;
+  /* Ajustes do Contador para o tema claro */
+  html:not(.dark) .contador-progresso-container {
+    background-color: #FBCFE8; /* Rosa mais escuro para o fundo da barra */
+    border-color: #E9D5FF;
+  }
+  
+  html:not(.dark) .contador-progresso-barra {
+    background-color: #7E22CE; /* Barra roxa */
   }
 
-  html:not(.dark) .pedido-numero {
-    color: #E9D5FF;
+  html:not(.dark) .contador-labels,
+  html:not(.dark) .contador-labels span {
+    color: #4B5563; /* Cinza escuro */
+    background-color: transparent;
   }
 
-  html:not(.dark) .pedido-resultado h2 {
-    color: #E9D5FF;
+  html:not(.dark) .contador-avatar {
+    border-color: #7E22CE; /* Borda da foto roxa */
   }
 
-  html:not(.dark) .pedido-resultado p {
-    color: white;
+  /* Botões no tema claro */
+  html:not(.dark) .botao-sim {
+    background-color: #FBCFE8; /* Rosa */
+    color: #1a1a1a;
+    border-color: #333;
+  }
+
+  html:not(.dark) .botao-nao {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-color: #333;
   }
 
   html:not(.dark) .pedido-voltar {
-    color: white;
-    border-color: #777;
+    color: #333;
+    border-color: #333;
   }
+
+  /* Botão compartilhar e textarea no tema claro */
+  html:not(.dark) .botao-compartilhar {
+    background-color: #FBCFE8;
+    color: #1a1a1a;
+    border-color: #333;
+  }
+
+  html:not(.dark) .mensagem-personalizada {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-color: #7E22CE;
+  }
+  
+  html:not(.dark) .mensagem-personalizada::placeholder {
+    color: #666;
+  }
+
+  html:not(.dark) .contador-mensagem,
+  html:not(.dark) .contador-mensagem span {
+    color: #4B5563;
+    background-color: transparent;
+  }
+
+  /* Ajuste no hover dos botões para o tema claro */
+  html:not(.dark) .pedido-botao:hover,
+  html:not(.dark) .botao-compartilhar:hover {
+    box-shadow: 5px 5px 0px #333; /* Sombra escura no hover */
+  }
+
+  /* =====================================================
+     ESTILOS DOS BOTÕES E INPUTS (BASE)
+     ===================================================== */
 
   .botao-compartilhar {
     background: #E9D5FF;
     color: #000;
-    border: 2px solid #fff;
+    border: 2px solid white;
     margin: 20px auto 10px;
     display: block;
     cursor: pointer;
@@ -375,6 +438,110 @@
     transform: translate(-3px, -3px);
     box-shadow: 5px 5px 0 #fff;
   }
+
+  /* =====================================================
+     CONTADOR DE NAMORO
+     ===================================================== */
+
+  .contador-namoro {
+    width: 90%;
+    max-width: 650px;
+    margin: 70px auto 40px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.88);
+    border: 2px solid white;
+    box-shadow: 8px 8px 0px #E9D5FF;
+  }
+
+  .contador-avatars {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+  }
+
+  .contador-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #E9D5FF;
+    background-color: #333;
+  }
+
+  .contador-heart {
+    color: #E9D5FF;
+    font-size: 24px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .contador-dias-numero {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    color: white;
+    margin-bottom: 30px;
+  }
+
+  .contador-progresso-container {
+    width: 100%;
+    height: 14px;
+    background-color: #333;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border: 1px solid #555;
+    position: relative;
+  }
+
+  .contador-progresso-barra {
+    height: 100%;
+    background-color: #E9D5FF;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
+
+  .contador-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 25px;
+  }
+
+  .contador-tempo-total {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: #E9D5FF;
+    line-height: 1.5;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  /* Ajustes Mobile do Contador */
+  @media (max-width: 768px) {
+    .contador-namoro {
+      margin: 40px auto 30px;
+      padding: 35px 20px;
+      box-shadow: 5px 5px 0px #E9D5FF;
+    }
+    .contador-avatar {
+      width: 70px;
+      height: 70px;
+    }
+    .contador-dias-numero {
+      font-size: 14px;
+    }
+  }
 </style>
 
 
@@ -479,6 +646,33 @@
 
   </div>
 
+
+  <!-- =====================================================
+       CONTADOR DE NAMORO
+       ===================================================== -->
+  <section class="contador-namoro">
+    <div class="contador-avatars">
+      <!-- SUBSTITUA O SRC ABAIXO PELA SUA FOTO -->
+      <img src="img/metadinhahomem.png" alt="Foto 1" class="contador-avatar">
+      
+      <div class="contador-heart">❤️</div>
+      
+      <!-- SUBSTITUA O SRC ABAIXO PELA FOTO DELA -->
+      <img src="img/metadinhamulher.png" alt="Foto 2" class="contador-avatar">
+    </div>
+
+    <div class="contador-dias-numero" id="days-count">0 dias</div>
+
+    <div class="contador-progresso-container">
+      <div class="contador-progresso-barra" id="progress-bar" style="width: 0%;"></div>
+    </div>
+    <div class="contador-labels">
+      <span>Começo</span>
+      <span id="next-milestone">100 Dias</span>
+    </div>
+
+    <div class="contador-tempo-total" id="full-date">Juntos há 0 meses e 0 dias</div>
+  </section>
 
 
   <!-- =====================================================
@@ -617,6 +811,64 @@
 
 
 <script>
+
+  /* =====================================================
+     LÓGICA DO CONTADOR DE NAMORO
+     ===================================================== */
+  
+  // ATENÇÃO: A data está configurada para 15 de Novembro de 2026.
+  // O segundo número (10) é Novembro. O primeiro (2026) é o ano.
+  const startDate = new Date(2026, 10, 15); 
+
+  function updateCounter() {
+    const now = new Date();
+    const diffMs = now.getTime() - startDate.getTime();
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    
+    // Atualiza o número total de dias
+    document.getElementById('days-count').textContent = diffDays + ' dias';
+    
+    // Calcula a barra de progresso (a cada 100 dias)
+    const progressPercentage = (diffDays % 100);
+    document.getElementById('progress-bar').style.width = progressPercentage + '%';
+    
+    // Atualiza o próximo marco (ex: 100 Dias, 200 Dias)
+    const nextMilestone = (Math.floor(diffDays / 100) + 1) * 100;
+    document.getElementById('next-milestone').textContent = nextMilestone + ' Dias';
+    
+    // Calcula anos, meses e dias exatos
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+    
+    if (days < 0) {
+      months--;
+      const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += lastMonth.getDate();
+    }
+    
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+    
+    // Monta o texto final (corrigindo a falta dos anos na frase)
+    let fullDateText = '';
+    if (years > 0) {
+      fullDateText = `Juntos há ${years} ${years === 1 ? 'ano' : 'anos'}, ${months} ${months === 1 ? 'mês' : 'meses'} e ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    } else if (months > 0) {
+      fullDateText = `Juntos há ${months} ${months === 1 ? 'mês' : 'meses'} e ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    } else {
+      fullDateText = `Juntos há ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    }
+
+    document.getElementById('full-date').textContent = fullDateText;
+  }
+
+  // Executa a função imediatamente e depois a cada segundo
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
 
   /* =====================================================
      TEMA
