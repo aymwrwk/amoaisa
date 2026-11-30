@@ -3,10 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bunny Girl</title>
+    <title>Textos</title>
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Configuração do Tailwind para Modo Escuro por Classe -->
     <script>
       tailwind.config = {
         darkMode: 'class',
@@ -23,23 +22,23 @@
       }
     </script>
 
+    <!-- Apenas a fonte Poppins (com itálico) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amarante&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap"
       rel="stylesheet"
     />
+
     <style>
       body {
-        font-family: Arial, Helvetica, sans-serif;
-        font-style: italic;
+        font-family: 'Poppins', Arial, Helvetica, sans-serif;
+        font-style: italic; /* Força o itálico em todo o site */
         transition: background-color 0.3s ease, color 0.3s ease;
       }
-      .amarante {
-        font-family: 'Amarante', serif;
-      }
       
-      /* Estilo do marcador de texto (busca) no modo escuro */
       .dark mark {
-        background-color: #db2777; /* Rosa escuro */
+        background-color: #db2777; 
         color: white;
       }
     </style>
@@ -50,29 +49,28 @@
       <div class="p-3 max-w-2xl mx-auto">
         
         <!-- Barra de Busca -->
-        <form id="searchForm" class="flex gap-2">
+        <form id="searchForm" class="flex gap-2 w-full">
           <input
             type="text"
             id="searchInput"
             placeholder="Buscar palavra..."
-            class="flex-1 px-4 py-2 border rounded focus:outline-none focus:ring bg-white dark:bg-[#111111] border-gray-300 dark:border-gray-700 dark:text-white transition-colors"
+            class="flex-1 w-full min-w-0 px-4 py-2 border rounded focus:outline-none focus:ring bg-white dark:bg-[#111111] border-gray-300 dark:border-gray-700 dark:text-white transition-colors"
           />
           <button
             type="submit"
-            class="px-4 py-2 bg-pink-300 text-white rounded hover:bg-pink-400 transition dark:bg-pink-600 dark:hover:bg-pink-500"
+            class="flex-shrink-0 px-4 py-2 bg-pink-300 text-white rounded hover:bg-pink-400 transition dark:bg-pink-600 dark:hover:bg-pink-500"
           >
             Buscar
           </button>
         </form>
 
-        <!-- Botão de Alternar Tema (Abaixo da busca e Totalmente Centralizado) -->
         <div class="flex justify-center items-center mt-4 mb-6 w-full">
-          <button id="theme-toggle" class="p-2 bg-white dark:bg-[#111111]  shadow-sm text-gray-800 dark:text-gray-200 transition-colors hover:scale-105 flex items-center justify-center gap-2 text-sm font-normal">
+          <button id="theme-toggle" class="p-2 bg-white dark:bg-[#111111] shadow-sm text-gray-800 dark:text-gray-200 transition-colors hover:scale-105 flex items-center justify-center gap-2 text-sm font-normal">
             <!-- Ícone Lua (Aparece no tema claro) -->
             <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
             </svg>
-            <!-- Ícone Sol (Aparece no tema escuro) -->
+          
             <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h2m-18 0H3m15.364-6.364l1.414 1.414M4.222 19.778l1.414-1.414M19.778 19.778l-1.414-1.414M4.222 4.222l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
             </svg>
@@ -92,7 +90,6 @@
                   </a>
                 </li>
 
-                <!-- Ícone Photos -->
                 <li class="underline uppercase font-bold text-[25px]">
                   <a href="./photos.html">
                     <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="36px" fill="#E9D5FF">
@@ -108,11 +105,11 @@
         <hr class="border-gray-300 dark:border-gray-800 transition-colors" />
       
         <section id="sec6" class="bg-white dark:bg-[#111111] dark:border dark:border-gray-800 max-w-2xl mx-auto p-6 my-4 transition-colors">
-          <h2 class="bg-[#fef8f4] dark:bg-[#1a1a1a] text-left text-[16px] p-4 text-[#333] dark:text-[#e5e5e5] transition-colors">
+          <!-- Sem a classe font-display, agora herda a Poppins itálico do body -->
+          <h2 class="bg-[#fef8f4] dark:bg-[#1a1a1a] text-left text-[17px] leading-relaxed p-4 text-[#333] dark:text-[#e5e5e5] transition-colors">
             É loucura o quanto eu estou apaixonado por você, eu to muito feliz por ter te conhecido e muito mais feliz porque você eh minha namorada agora, poder te chamar de minha e te dar quantos apelidos fofos eu quiser eh o que eu sempre quis com alguém, eu te amo de verdade e quero que tudo que a gente tem seja só o início de tudo de bom que tem por vir, prometo continuar te amando cada dia mais e ser o melhor namorado do mundo.
           </h2>
 
-          <!-- GIF ENTRE OS DOIS TEXTOS -->
           <div class="flex justify-center my-6">
             <video
               src="../img/gif01.mp4"
@@ -124,12 +121,11 @@
             ></video>
           </div>
 
-          <p class="italic text-[17px] text-[#555] dark:text-[#aaa] mt-2 transition-colors">
+          <p class="text-[17px] leading-relaxed text-[#555] dark:text-[#aaa] mt-2 transition-colors">
             Eu ainda quero um dia sair de apenas um namoro de internet e ter algo com você pessoalmente, e eu sinto que com você isso pode dar certo sabe, você eh a garota que eu mais amo nesse mundo e só quero você pra sempre minha princesinha <3
           </p>
         </section>
 
-        <!-- Botão para voltar ao topo -->
         <button id="backToTop" onclick="scrollToTop()" 
           class="bg-pink-100 dark:bg-pink-900 opacity-90 text-[#333] dark:text-white fixed bottom-6 right-6 font-bold py-2 px-4 rounded-full shadow-lg transition-colors">
           Subir ao Topo
@@ -139,9 +135,7 @@
     </div>
 
     <script>
-      // ==========================================
-      // LÓGICA DO MODO ESCURO / CLARO
-      // ==========================================
+
       const themeToggleBtn = document.getElementById('theme-toggle');
       const iconSun = document.getElementById('icon-sun');
       const iconMoon = document.getElementById('icon-moon');

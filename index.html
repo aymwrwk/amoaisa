@@ -5,12 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>73</title>
+  <title>Heloisa</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Press+Start+2P&display=swap"
-    rel="stylesheet">
+  <!-- Fonte Poppins (com itálico) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
 </head>
 
 <style>
@@ -19,7 +21,8 @@
   }
 
   body {
-    font-family: 'Press Start 2P', monospace;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    font-style: italic; /* Força o itálico em todo o site */
     background-image: url(./img/wa);
     background-repeat: no-repeat;
     background-size: contain;
@@ -27,22 +30,20 @@
   }
 
   .texto-normal {
-    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
   }
 
   .texto-normal2 {
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
   }
 
   li {
-    font-size: 10px;
+    font-size: 12px; /* Ajustado levemente pois a Poppins é mais legível */
   }
 
   .custom-text {
-    font-family: Arial, Helvetica, sans-serif;
     text-transform: uppercase;
-    font-size: 17px;
+    font-size: 15px;
     text-overflow: initial;
     font-weight: bolder;
   }
@@ -74,18 +75,17 @@
 
   .pedido-numero {
     color: #E9D5FF;
-    font-size: 11px;
+    font-size: 14px;
     margin-bottom: 25px;
   }
 
   .pedido-titulo {
-    font-size: clamp(20px, 5vw, 32px);
+    font-size: clamp(20px, 5vw, 28px);
     line-height: 1.5;
     margin-bottom: 25px;
   }
 
   .pedido-texto {
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 17px;
     line-height: 1.7;
     color: #e5e5e5;
@@ -95,9 +95,10 @@
 
   .pedido-pergunta {
     color: #E9D5FF;
-    font-size: clamp(16px, 4vw, 24px);
+    font-size: clamp(16px, 4vw, 22px);
     line-height: 1.6;
     margin-bottom: 30px;
+    font-weight: bold;
   }
 
   .pedido-botoes {
@@ -110,12 +111,8 @@
 
   .pedido-botao {
     padding: 15px 28px;
-
-    font-family: 'Press Start 2P', monospace;
-    font-size: 11px;
-
+    font-size: 14px;
     border: 2px solid white;
-
     transition: 0.2s ease;
   }
 
@@ -145,13 +142,12 @@
 
   .pedido-resultado h2 {
     color: #E9D5FF;
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.7;
     margin-bottom: 15px;
   }
 
   .pedido-resultado p {
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.7;
     color: #ddd;
@@ -159,16 +155,11 @@
 
   .pedido-voltar {
     margin-top: 25px;
-
     padding: 10px 18px;
-
     background: transparent;
     color: white;
-
     border: 1px solid #777;
-
-    font-family: 'Press Start 2P', monospace;
-    font-size: 9px;
+    font-size: 12px;
   }
 
 
@@ -331,7 +322,6 @@
     border: 2px solid #E9D5FF;
     outline: none;
 
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.5;
 
@@ -351,7 +341,6 @@
     text-align: right;
     margin-top: 5px;
 
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
     color: #aaa;
   }
@@ -389,7 +378,6 @@
 
     outline: none;
 
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.6;
 
@@ -413,7 +401,6 @@
 
     margin-top: 5px;
 
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
 
     color: #999;
@@ -484,10 +471,10 @@
   }
 
   .contador-dias-numero {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 18px;
+    font-size: 22px;
     color: white;
     margin-bottom: 30px;
+    font-weight: bold;
   }
 
   .contador-progresso-container {
@@ -512,14 +499,12 @@
   .contador-labels {
     display: flex;
     justify-content: space-between;
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
     color: #aaa;
     margin-bottom: 25px;
   }
 
   .contador-tempo-total {
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     color: #E9D5FF;
     line-height: 1.5;
@@ -539,7 +524,7 @@
       height: 70px;
     }
     .contador-dias-numero {
-      font-size: 14px;
+      font-size: 18px;
     }
   }
 </style>
@@ -745,7 +730,6 @@
 
         <p
           style="
-            font-family: Arial, Helvetica, sans-serif;
             font-size: 15px;
             color: #ccc;
             margin-top: 20px;
