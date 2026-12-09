@@ -1,277 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Textos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {}
-        }
-      }
-      
-      // Script para evitar "piscar" branco ao carregar se estiver no modo escuro
-      if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-      } else {
-          document.documentElement.classList.remove('dark');
-      }
-    </script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Textos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {} } }
 
-    <!-- Apenas a fonte Poppins (com itálico) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap"
-      rel="stylesheet"
-    />
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', Arial, Helvetica, sans-serif;
+      font-style: italic;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .dark mark { background-color: #db2777; color: white; }
+  </style>
+</head>
+<body class="bg-[#fef9f6] text-[#333] dark:bg-[#0a0a0a] dark:text-[#e5e5e5] overflow-x-hidden transition-colors duration-300">
 
-    <style>
-      body {
-        font-family: 'Poppins', Arial, Helvetica, sans-serif;
-        font-style: italic; /* Força o itálico em todo o site */
-        transition: background-color 0.3s ease, color 0.3s ease;
-      }
-      
-      .dark mark {
-        background-color: #db2777; 
-        color: white;
-      }
-    </style>
-  </head>
-  <body class="bg-[#fef9f6] text-[#333] dark:bg-[#0a0a0a] dark:text-[#e5e5e5] overflow-x-hidden transition-colors duration-300">
+  <div id="searchable-content">
+    <div class="p-3 max-w-2xl mx-auto">
 
-    <div id="searchable-content">
-      <div class="p-3 max-w-2xl mx-auto">
-        
-        <!-- Barra de Busca -->
-        <form id="searchForm" class="flex gap-2 w-full">
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Buscar palavra..."
-            class="flex-1 w-full min-w-0 px-4 py-2 border rounded focus:outline-none focus:ring bg-white dark:bg-[#111111] border-gray-300 dark:border-gray-700 dark:text-white transition-colors"
-          />
-          <button
-            type="submit"
-            class="flex-shrink-0 px-4 py-2 bg-pink-300 text-white rounded hover:bg-pink-400 transition dark:bg-pink-600 dark:hover:bg-pink-500"
-          >
-            Buscar
-          </button>
-        </form>
+      <form id="searchForm" class="flex gap-2 w-full">
+        <input type="text" id="searchInput" placeholder="Buscar palavra..." class="flex-1 w-full min-w-0 px-4 py-2 border rounded focus:outline-none focus:ring bg-white dark:bg-[#111111] border-gray-300 dark:border-gray-700 dark:text-white transition-colors" />
+        <button type="submit" class="flex-shrink-0 px-4 py-2 bg-pink-300 text-white rounded hover:bg-pink-400 transition dark:bg-pink-600 dark:hover:bg-pink-500">Buscar</button>
+      </form>
 
-        <div class="flex justify-center items-center mt-4 mb-6 w-full">
-          <button id="theme-toggle" class="p-2 bg-white dark:bg-[#111111] shadow-sm text-gray-800 dark:text-gray-200 transition-colors hover:scale-105 flex items-center justify-center gap-2 text-sm font-normal">
-            <!-- Ícone Lua (Aparece no tema claro) -->
-            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
-            </svg>
-          
-            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h2m-18 0H3m15.364-6.364l1.414 1.414M4.222 19.778l1.414-1.414M19.778 19.778l-1.414-1.414M4.222 4.222l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
-            </svg>
-            <span class="hidden sm:inline">Alternar Tema</span>
-          </button>
-        </div>
-   
-        <div id="bloco1" class="bg-white dark:bg-[#111111] dark:border dark:border-gray-800 max-w-2xl mx-auto p-6 shadow my-4 transition-colors">
-          <div class="flex justify-center">
-            <div class="px-1 py-0 mt-2">
-              <ul class="flex flex-row items-center justify-center gap-7 text-sm">
-                <li class="underline uppercase font-bold text-[19px] p-2">
-                  <a href="../index.html">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="36" viewBox="0 -960 960 960" width="40" fill="#E9D5FF">
-                      <path d="M226.67-186.67h140v-246.66h226.66v246.66h140v-380L480-756.67l-253.33 190v380ZM160-120v-480l320-240 320 240v480H526.67v-246.67h-93.34V-120H160Zm320-352Z"/>
-                    </svg>
-                  </a>
-                </li>
-
-                <li class="underline uppercase font-bold text-[25px]">
-                  <a href="./photos.html">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="36px" fill="#E9D5FF">
-                      <path d="M350-384.67h394l-130.67-174-99.33 130-66-84.66-98 128.66Zm-70 171.34q-27 0-46.83-19.84Q213.33-253 213.33-280v-533.33q0-27 19.84-46.84Q253-880 280-880h533.33q27 0 46.84 19.83Q880-840.33 880-813.33V-280q0 27-19.83 46.83-19.84 19.84-46.84 19.84H280Zm0-66.67h533.33v-533.33H280V-280ZM146.67-80q-27 0-46.84-19.83Q80-119.67 80-146.67v-600h66.67v600h600V-80h-600ZM280-813.33V-280v-533.33Z"/>
-                    </svg>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <hr class="border-gray-300 dark:border-gray-800 transition-colors" />
-      
-        <section id="sec6" class="bg-white dark:bg-[#111111] dark:border dark:border-gray-800 max-w-2xl mx-auto p-6 my-4 transition-colors">
-          <!-- Sem a classe font-display, agora herda a Poppins itálico do body -->
-          <h2 class="bg-[#fef8f4] dark:bg-[#1a1a1a] text-left text-[17px] leading-relaxed p-4 text-[#333] dark:text-[#e5e5e5] transition-colors">
-            É loucura o quanto eu estou apaixonado por você, eu to muito feliz por ter te conhecido e muito mais feliz porque você eh minha namorada agora, poder te chamar de minha e te dar quantos apelidos fofos eu quiser eh o que eu sempre quis com alguém, eu te amo de verdade e quero que tudo que a gente tem seja só o início de tudo de bom que tem por vir, prometo continuar te amando cada dia mais e ser o melhor namorado do mundo.
-          </h2>
-
-          <div class="flex justify-center my-6">
-            <video
-              src="../img/From Klickpin.com- Refined Party Appetizers Worth Trying-pin-id-1032028070868770801.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              class="w-[280px] h-auto object-contain"
-            ></video>
-          </div>
-
-          <p class="text-[17px] leading-relaxed text-[#555] dark:text-[#aaa] mt-2 transition-colors">
-            Eu ainda quero um dia sair de apenas um namoro de internet e ter algo com você pessoalmente, e eu sinto que com você isso pode dar certo sabe, você eh a garota que eu mais amo nesse mundo e só quero você pra sempre minha princesinha <3
-          </p>
-          <br> <br>
-          <p class="text-[17px] leading-relaxed text-[#555] dark:text-[#aaa] mt-2 transition-colors">
-           eh loucura o quanto só eh preciso de alguns minutos sem falar com você pra sentir tanta falta sua. 
-           poxa, eu não consigo ficar um minuto sequer sem sentir saudades de você, 
-           mesmo que a gente esteja se falando essa saudade continua, e eh uma loucura isso.
-            <br><br>
-
-            <div class="flex justify-center my-6">
-            <video
-              src="../img/From Klickpin.com- Aesthetic summer outfit ideas that make your next project look polished and expensive for your next inspiration board-pin-id-10.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              class="w-[280px] h-auto object-contain"
-            ></video>
-          </div>
-eu espero que você realmente pense em mim como eu penso em você, e espero que sempre que você pensar em mim, pense apenas nas coisas boas.
-<br><br>
-eu não sei se você percebeu, mas a gente ta ficando mais próximos um do outro e eu to descobrindo mais sobre você. eu te amo mais que qualquer garota desse mundo, eu só tenho você e te quero pra sempre.
-<br><br>
-quando eu te conheci e te adicionei, achei que ia ser como a outra vez sabe, que não ia ser nada demais. mas foi tão diferente, a gente começou tudo tão rápido e eu comecei a te amar muito rápido também, não demorou muito pra eu ver o quanto incrível você eh. não existe nenhuma garota que chegue aos seus pés, e nossa, que sorte eu tenho de ter essa garota pra mim.
-<br><br>
-<div class="flex justify-center my-6">
-            <video
-              src="../img/gif02.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              class="w-[280px] h-auto object-contain"
-            ></video>
-          </div>
-eu amo demonstrar as coisas pra você, e acho que você percebe isso.
-<br><br>
-você não sabe o quanto reparo em você, se você mudar qualquer mínima coisa que seja eu vou perceber, e você sabe disso. mas tudo isso é porque eu te amo e tenho medo de você mudar comigo. eu tenho medo de você enjoar de tudo isso, de você começar a me achar insuficiente e desinteressante, eu tenho medo de deixar de ser importante pra você algum dia. eu sei que não eh certo pensar no pior, nas coisas negativas, mas eu não consigo.
-<br><br>
-se soubesse o quanto eu sinto medo de quando você vai pra escola, eu fico imaginando sempre que algum garoto pode chegar em ti, e você acabar escolhendo um namoro ai do que algo pela internet comigo. se você soubesse o quanto fiquei com ciúmes de você com seu primo, você me acharia louco.
-<br><br>
-eu te desejo cada minuto comigo, eu te desejo inteira sempre pra mim. você nem imagina o quanto eu quero cuidar de você e te tratar como uma bebesinha.
-          </p>
-
-
-          
-        </section>
-
-        <button id="backToTop" onclick="scrollToTop()" 
-          class="bg-pink-100 dark:bg-pink-900 opacity-90 text-[#333] dark:text-white fixed bottom-6 right-6 font-bold py-2 px-4 rounded-full shadow-lg transition-colors">
-          Subir ao Topo
+      <div class="flex justify-center items-center mt-4 mb-6 w-full">
+        <button id="theme-toggle" class="p-2 bg-white dark:bg-[#111111] shadow-sm text-gray-800 dark:text-gray-200 transition-colors hover:scale-105 flex items-center justify-center gap-2 text-sm font-normal">
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+          </svg>
+          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h2m-18 0H3m15.364-6.364l1.414 1.414M4.222 19.778l1.414-1.414M19.778 19.778l-1.414-1.414M4.222 4.222l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <span class="hidden sm:inline">Alternar Tema</span>
         </button>
-
       </div>
+
+      <div id="bloco1" class="bg-white dark:bg-[#111111] dark:border dark:border-gray-800 max-w-2xl mx-auto p-6 shadow my-4 transition-colors">
+        <div class="flex justify-center">
+          <div class="px-1 py-0 mt-2">
+            <ul class="flex flex-row items-center justify-center gap-7 text-sm">
+              <li class="underline uppercase font-bold text-[19px] p-2">
+                <a href="../index.html">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="36" viewBox="0 -960 960 960" width="40" fill="#E9D5FF">
+                    <path d="M226.67-186.67h140v-246.66h226.66v246.66h140v-380L480-756.67l-253.33 190v380ZM160-120v-480l320-240 320 240v480H526.67v-246.67h-93.34V-120H160Zm320-352Z"/>
+                  </svg>
+                </a>
+              </li>
+              <li class="underline uppercase font-bold text-[25px]">
+                <a href="./photos.html">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="36px" fill="#E9D5FF">
+                    <path d="M350-384.67h394l-130.67-174-99.33 130-66-84.66-98 128.66Zm-70 171.34q-27 0-46.83-19.84Q213.33-253 213.33-280v-533.33q0-27 19.84-46.84Q253-880 280-880h533.33q27 0 46.84 19.83Q880-840.33 880-813.33V-280q0 27-19.83 46.83-19.84 19.84-46.84 19.84H280Zm0-66.67h533.33v-533.33H280V-280ZM146.67-80q-27 0-46.84-19.83Q80-119.67 80-146.67v-600h66.67v600h600V-80h-600ZM280-813.33V-280v-533.33Z"/>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-gray-300 dark:border-gray-800 transition-colors" />
+
+      <section id="sec6" class="bg-white dark:bg-[#111111] dark:border dark:border-gray-800 max-w-2xl mx-auto p-6 my-4 transition-colors">
+        <h2 class="bg-[#fef8f4] dark:bg-[#1a1a1a] text-left text-[17px] leading-relaxed p-4 text-[#333] dark:text-[#e5e5e5] transition-colors">
+          É loucura o quanto eu estou apaixonado por você, eu to muito feliz por ter te conhecido e muito mais feliz porque você eh minha namorada agora, poder te chamar de minha e te dar quantos apelidos fofos eu quiser eh o que eu sempre quis com alguém, eu te amo de verdade e quero que tudo que a gente tem seja só o início de tudo de bom que tem por vir, prometo continuar te amando cada dia mais e ser o melhor namorado do mundo.
+        </h2>
+
+        <div class="flex justify-center my-6">
+          <video src="../img/From Klickpin.com- Refined Party Appetizers Worth Trying-pin-id-1032028070868770801.mp4" autoplay muted loop playsinline class="w-[280px] h-auto object-contain"></video>
+        </div>
+
+        <p class="text-[17px] leading-relaxed text-[#555] dark:text-[#aaa] mt-2 transition-colors">
+          Eu ainda quero um dia sair de apenas um namoro de internet e ter algo com você pessoalmente, e eu sinto que com você isso pode dar certo sabe, você eh a garota que eu mais amo nesse mundo e só quero você pra sempre minha princesinha <3
+        </p>
+        <br><br>
+        <p class="text-[17px] leading-relaxed text-[#555] dark:text-[#aaa] mt-2 transition-colors">
+          eh loucura o quanto só eh preciso de alguns minutos sem falar com você pra sentir tanta falta sua.
+          poxa, eu não consigo ficar um minuto sequer sem sentir saudades de você,
+          mesmo que a gente esteja se falando essa saudade continua, e eh uma loucura isso.
+          <br><br>
+          <div class="flex justify-center my-6">
+            <video src="../img/From Klickpin.com- Aesthetic summer outfit ideas that make your next project look polished and expensive for your next inspiration board-pin-id-10.mp4" autoplay muted loop playsinline class="w-[280px] h-auto object-contain"></video>
+          </div>
+          eu espero que você realmente pense em mim como eu penso em você, e espero que sempre que você pensar em mim, pense apenas nas coisas boas.
+          <br><br>
+          eu não sei se você percebeu, mas a gente ta ficando mais próximos um do outro e eu to descobrindo mais sobre você. eu te amo mais que qualquer garota desse mundo, eu só tenho você e te quero pra sempre.
+          <br><br>
+          quando eu te conheci e te adicionei, achei que ia ser como a outra vez sabe, que não ia ser nada demais. mas foi tão diferente, a gente começou tudo tão rápido e eu comecei a te amar muito rápido também, não demorou muito pra eu ver o quanto incrível você eh. não existe nenhuma garota que chegue aos seus pés, e nossa, que sorte eu tenho de ter essa garota pra mim.
+          <br><br>
+          <div class="flex justify-center my-6">
+            <video src="../img/gif02.mp4" autoplay muted loop playsinline class="w-[280px] h-auto object-contain"></video>
+          </div>
+          eu amo demonstrar as coisas pra você, e acho que você percebe isso.
+          <br><br>
+          você não sabe o quanto reparo em você, se você mudar qualquer mínima coisa que seja eu vou perceber, e você sabe disso. mas tudo isso é porque eu te amo e tenho medo de você mudar comigo. eu tenho medo de você enjoar de tudo isso, de você começar a me achar insuficiente e desinteressante, eu tenho medo de deixar de ser importante pra você algum dia. eu sei que não eh certo pensar no pior, nas coisas negativas, mas eu não consigo.
+          <br><br>
+          <div class="flex justify-center my-6">
+            <img src="../img/quandommm1.gif" alt="">
+          </div>
+          se soubesse o quanto eu sinto medo de quando você vai pra escola, eu fico imaginando sempre que algum garoto pode chegar em ti, e você acabar escolhendo um namoro ai do que algo pela internet comigo. se você soubesse o quanto fiquei com ciúmes de você com seu primo, você me acharia louco.
+          <br><br>
+          eu te desejo cada minuto comigo, eu te desejo inteira sempre pra mim. você nem imagina o quanto eu quero cuidar de você e te tratar como uma bebesinha.
+        </p>
+      </section>
+
+      <button id="backToTop" onclick="scrollToTop()" class="bg-pink-100 dark:bg-pink-900 opacity-90 text-[#333] dark:text-white fixed bottom-6 right-6 font-bold py-2 px-4 rounded-full shadow-lg transition-colors">Subir ao Topo</button>
+
     </div>
+  </div>
 
-    <script>
+  <script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
 
-      const themeToggleBtn = document.getElementById('theme-toggle');
-      const iconSun = document.getElementById('icon-sun');
-      const iconMoon = document.getElementById('icon-moon');
-
-      // Função para atualizar os ícones baseado no tema atual
-      function updateIcons() {
-        if (document.documentElement.classList.contains('dark')) {
-          iconSun.classList.remove('hidden');
-          iconMoon.classList.add('hidden');
-        } else {
-          iconSun.classList.add('hidden');
-          iconMoon.classList.remove('hidden');
-        }
+    function updateIcons() {
+      if (document.documentElement.classList.contains('dark')) {
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      } else {
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
       }
+    }
 
-      // Inicializa os ícones corretos ao carregar a página
+    updateIcons();
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('color-theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('color-theme', 'dark');
+      }
       updateIcons();
+    });
 
-      // Evento de clique no botão
-      themeToggleBtn.addEventListener('click', () => {
-        if (document.documentElement.classList.contains('dark')) {
-          document.documentElement.classList.remove('dark');
-          localStorage.setItem('color-theme', 'light');
-        } else {
-          document.documentElement.classList.add('dark');
-          localStorage.setItem('color-theme', 'dark');
-        }
-        updateIcons();
-      });
-
-
-      // ==========================================
-      // LÓGICA ORIGINAL DO SITE
-      // ==========================================
-
-      // Mostrar/ocultar botão "Subir ao Topo"
-      const backToTopButton = document.getElementById("backToTop");
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-          backToTopButton.style.display = "block";
-        } else {
-          backToTopButton.style.display = "none";
-        }
-      });
-      // Esconde inicialmente
-      backToTopButton.style.display = "none";
-
-      function scrollToTop() {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    const backToTopButton = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        backToTopButton.style.display = "block";
+      } else {
+        backToTopButton.style.display = "none";
       }
+    });
+    backToTopButton.style.display = "none";
 
-      // Função para limpar highlights anteriores
-      function clearHighlights(container) {
-        const marks = container.querySelectorAll('mark');
-        marks.forEach(mark => {
-          const text = document.createTextNode(mark.textContent);
-          mark.replaceWith(text);
-        });
-      }
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-      // Lógica de busca e scroll com destaque de palavra
-      document.getElementById("searchForm").addEventListener("submit", function(e) {
-        e.preventDefault();
-        const termInput = document.getElementById("searchInput");
-        const term = termInput.value.trim();
-        if (!term) return;
-
-        const container = document.getElementById("searchable-content");
-        // Remove destaques antigos
-        clearHighlights(container);
-
-        const lowerTerm = term.toLowerCase();
-        const nodes = container.querySelectorAll("div[id], section[id]");
-        for (let node of nodes) {
-          if (node.innerText.toLowerCase().includes(lowerTerm)) {
-            // Destaca palavra usando regex na innerHTML
-            const regex = new RegExp(`(${term})`, 'gi');
-            node.innerHTML = node.innerHTML.replace(regex, '<mark>$1</mark>');
-
-            // Atualiza hash e faz scroll suave
-            window.location.hash = node.id;
-            node.scrollIntoView({ behavior: "smooth", block: "start" });
-
-            // Destaque temporário no bloco
-            node.classList.add("ring-4", "ring-pink-300");
-            setTimeout(() => node.classList.remove("ring-4", "ring-pink-300"), 2000);
-            return;
-          }
-        }
-        alert("Nenhuma palavra semelhante encontrada: " + term);
+    function clearHighlights(container) {
+      const marks = container.querySelectorAll('mark');
+      marks.forEach(mark => {
+        const text = document.createTextNode(mark.textContent);
+        mark.replaceWith(text);
       });
-    </script>
+    }
 
-  </body>
+    document.getElementById("searchForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const termInput = document.getElementById("searchInput");
+      const term = termInput.value.trim();
+      if (!term) return;
+
+      const container = document.getElementById("searchable-content");
+      clearHighlights(container);
+
+      const lowerTerm = term.toLowerCase();
+      const nodes = container.querySelectorAll("div[id], section[id]");
+      for (let node of nodes) {
+        if (node.innerText.toLowerCase().includes(lowerTerm)) {
+          const regex = new RegExp(`(${term})`, 'gi');
+          node.innerHTML = node.innerHTML.replace(regex, '<mark>$1</mark>');
+
+          window.location.hash = node.id;
+          node.scrollIntoView({ behavior: "smooth", block: "start" });
+
+          node.classList.add("ring-4", "ring-pink-300");
+          setTimeout(() => node.classList.remove("ring-4", "ring-pink-300"), 2000);
+          return;
+        }
+      }
+      alert("Nenhuma palavra semelhante encontrada: " + term);
+    });
+  </script>
+
+</body>
 </html>

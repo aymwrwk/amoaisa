@@ -1,45 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Heloisa</title>
-
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonte Poppins (com itálico) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
 </head>
 
 <style>
-  * {
-    cursor: url('https://cur.cursors-4u.net/cursors/cur-9/cur839.cur'), auto;
-  }
+  * { cursor: url('https://cur.cursors-4u.net/cursors/cur-9/cur839.cur'), auto; }
 
   body {
     font-family: 'Poppins', Arial, Helvetica, sans-serif;
-    font-style: italic; /* Força o itálico em todo o site */
+    font-style: italic;
     background-image: url(./img/wa);
     background-repeat: no-repeat;
     background-size: contain;
     background-attachment: fixed;
   }
 
-  .texto-normal {
-    font-size: 16px;
-  }
+  .texto-normal, .texto-normal2 { font-size: 16px; }
 
-  .texto-normal2 {
-    font-size: 16px;
-  }
-
-  li {
-    font-size: 12px; /* Ajustado levemente pois a Poppins é mais legível */
-  }
+  li { font-size: 12px; }
 
   .custom-text {
     text-transform: uppercase;
@@ -48,42 +33,21 @@
     font-weight: bolder;
   }
 
-  span {
-    background-color: white;
-    color: black;
-    text-transform: uppercase;
-  }
-
-
-  /* =====================================================
-     PEDIDO DE NAMORO
-     ===================================================== */
+  span { background-color: white; color: black; text-transform: uppercase; }
 
   .pedido-namoro {
     width: 90%;
     max-width: 650px;
     margin: 70px auto 50px;
     padding: 40px 30px;
-
     text-align: center;
-
     background: rgba(0, 0, 0, 0.88);
     border: 2px solid white;
-
     box-shadow: 8px 8px 0px #E9D5FF;
   }
 
-  .pedido-numero {
-    color: #E9D5FF;
-    font-size: 14px;
-    margin-bottom: 25px;
-  }
-
-  .pedido-titulo {
-    font-size: clamp(20px, 5vw, 28px);
-    line-height: 1.5;
-    margin-bottom: 25px;
-  }
+  .pedido-numero { color: #E9D5FF; font-size: 14px; margin-bottom: 25px; }
+  .pedido-titulo { font-size: clamp(20px, 5vw, 28px); line-height: 1.5; margin-bottom: 25px; }
 
   .pedido-texto {
     font-size: 17px;
@@ -116,42 +80,19 @@
     transition: 0.2s ease;
   }
 
-  .pedido-botao:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 5px 5px 0px #E9D5FF;
-  }
-
-  .botao-sim {
-    background-color: #E9D5FF;
-    color: black;
-  }
-
-  .botao-nao {
-    background-color: black;
-    color: white;
-  }
+  .pedido-botao:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0px #E9D5FF; }
+  .botao-sim { background-color: #E9D5FF; color: black; }
+  .botao-nao { background-color: black; color: white; }
 
   .pedido-resultado {
     display: none;
-
     margin-top: 30px;
     padding-top: 25px;
-
     border-top: 1px solid #555;
   }
 
-  .pedido-resultado h2 {
-    color: #E9D5FF;
-    font-size: 20px;
-    line-height: 1.7;
-    margin-bottom: 15px;
-  }
-
-  .pedido-resultado p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #ddd;
-  }
+  .pedido-resultado h2 { color: #E9D5FF; font-size: 20px; line-height: 1.7; margin-bottom: 15px; }
+  .pedido-resultado p { font-size: 16px; line-height: 1.7; color: #ddd; }
 
   .pedido-voltar {
     margin-top: 25px;
@@ -162,91 +103,57 @@
     font-size: 12px;
   }
 
-
-  /* MOBILE */
-
   @media (max-width: 768px) {
-
-    body {
-      background-image: none !important;
-    }
+    body { background-image: none !important; }
 
     .pedido-namoro {
       width: 92%;
       margin: 45px auto 40px;
       padding: 35px 20px;
-
       box-shadow: 5px 5px 0px #E9D5FF;
     }
 
-    .pedido-texto {
-      font-size: 16px;
-    }
-
-    .pedido-botoes {
-      flex-direction: column;
-    }
-
-    .pedido-botao {
-      width: 80%;
-      max-width: 260px;
-    }
-
+    .pedido-texto { font-size: 16px; }
+    .pedido-botoes { flex-direction: column; }
+    .pedido-botao { width: 80%; max-width: 260px; }
   }
-  
-  /* =====================================================
-     TEMA CLARO - PEDIDO DE NAMORO E CONTADOR
-     ===================================================== */
 
-  /* Fundo rosa claro para os containers */
   html:not(.dark) .pedido-namoro,
   html:not(.dark) .contador-namoro {
-    background: #FCE7F3; /* Rosa claro */
-    border-color: #333; /* Borda escura */
-    box-shadow: 8px 8px 0px #E9D5FF; /* Mantém a sombra roxa */
+    background: #FCE7F3;
+    border-color: #333;
+    box-shadow: 8px 8px 0px #E9D5FF;
     color: #333;
   }
 
-  /* Textos gerais mais escuros */
   html:not(.dark) .pedido-titulo,
   html:not(.dark) .pedido-texto,
   html:not(.dark) .pedido-resultado p,
   html:not(.dark) .contador-tempo-total,
-  html:not(.dark) .contador-dias-numero {
-    color: #1a1a1a;
-  }
+  html:not(.dark) .contador-dias-numero { color: #1a1a1a; }
 
-  /* Destaques em roxo escuro / rosa escuro */
   html:not(.dark) .pedido-numero,
   html:not(.dark) .pedido-pergunta,
   html:not(.dark) .pedido-resultado h2,
-  html:not(.dark) .contador-tempo-total {
-    color: #7E22CE; /* Roxo escuro */
-  }
+  html:not(.dark) .contador-tempo-total { color: #7E22CE; }
 
-  /* Ajustes do Contador para o tema claro */
   html:not(.dark) .contador-progresso-container {
-    background-color: #FBCFE8; /* Rosa mais escuro para o fundo da barra */
+    background-color: #FBCFE8;
     border-color: #E9D5FF;
   }
-  
-  html:not(.dark) .contador-progresso-barra {
-    background-color: #7E22CE; /* Barra roxa */
-  }
+
+  html:not(.dark) .contador-progresso-barra { background-color: #7E22CE; }
 
   html:not(.dark) .contador-labels,
   html:not(.dark) .contador-labels span {
-    color: #4B5563; /* Cinza escuro */
+    color: #4B5563;
     background-color: transparent;
   }
 
-  html:not(.dark) .contador-avatar {
-    border-color: #7E22CE; /* Borda da foto roxa */
-  }
+  html:not(.dark) .contador-avatar { border-color: #7E22CE; }
 
-  /* Botões no tema claro */
   html:not(.dark) .botao-sim {
-    background-color: #FBCFE8; /* Rosa */
+    background-color: #FBCFE8;
     color: #1a1a1a;
     border-color: #333;
   }
@@ -257,12 +164,8 @@
     border-color: #333;
   }
 
-  html:not(.dark) .pedido-voltar {
-    color: #333;
-    border-color: #333;
-  }
+  html:not(.dark) .pedido-voltar { color: #333; border-color: #333; }
 
-  /* Botão compartilhar e textarea no tema claro */
   html:not(.dark) .botao-compartilhar {
     background-color: #FBCFE8;
     color: #1a1a1a;
@@ -274,10 +177,8 @@
     color: #1a1a1a;
     border-color: #7E22CE;
   }
-  
-  html:not(.dark) .mensagem-personalizada::placeholder {
-    color: #666;
-  }
+
+  html:not(.dark) .mensagem-personalizada::placeholder { color: #666; }
 
   html:not(.dark) .contador-mensagem,
   html:not(.dark) .contador-mensagem span {
@@ -285,15 +186,8 @@
     background-color: transparent;
   }
 
-  /* Ajuste no hover dos botões para o tema claro */
   html:not(.dark) .pedido-botao:hover,
-  html:not(.dark) .botao-compartilhar:hover {
-    box-shadow: 5px 5px 0px #333; /* Sombra escura no hover */
-  }
-
-  /* =====================================================
-     ESTILOS DOS BOTÕES E INPUTS (BASE)
-     ===================================================== */
+  html:not(.dark) .botao-compartilhar:hover { box-shadow: 5px 5px 0px #333; }
 
   .botao-compartilhar {
     background: #E9D5FF;
@@ -302,133 +196,39 @@
     margin: 20px auto 10px;
     display: block;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.2s ease;
   }
 
-  .botao-compartilhar:hover {
-    transform: translateY(-3px);
-    box-shadow: 4px 4px 0 #fff;
-  }
-
-  .mensagem-personalizada {
-    width: 100%;
-    min-height: 130px;
-    margin-top: 20px;
-    padding: 15px;
-
-    background: #111;
-    color: white;
-
-    border: 2px solid #E9D5FF;
-    outline: none;
-
-    font-size: 16px;
-    line-height: 1.5;
-
-    resize: vertical;
-    box-sizing: border-box;
-  }
-
-  .mensagem-personalizada:focus {
-    box-shadow: 4px 4px 0 #E9D5FF;
-  }
-
-  .mensagem-personalizada::placeholder {
-    color: #aaa;
-  }
-
-  .contador-mensagem {
-    text-align: right;
-    margin-top: 5px;
-
-    font-size: 12px;
-    color: #aaa;
-  }
-
-  .botao-compartilhar {
-    background: #E9D5FF;
-    color: #000;
-    border: 2px solid white;
-    margin: 20px auto 10px;
-    display: block;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .botao-compartilhar:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 5px 5px 0 #fff;
-  }
+  .botao-compartilhar:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 #fff; }
 
   .mensagem-personalizada {
     display: block;
     width: 100%;
     min-height: 140px;
-
     margin-top: 15px;
     padding: 15px;
-
     box-sizing: border-box;
-
     background: #111;
     color: white;
-
     border: 2px solid #E9D5FF;
     border-radius: 0;
-
     outline: none;
-
     font-size: 16px;
     line-height: 1.6;
-
     resize: vertical;
   }
 
-  .mensagem-personalizada:focus {
-    border-color: white;
-    box-shadow: 5px 5px 0 #E9D5FF;
-  }
-
-  .mensagem-personalizada::placeholder {
-    color: #888;
-  }
+  .mensagem-personalizada:focus { border-color: white; box-shadow: 5px 5px 0 #E9D5FF; }
+  .mensagem-personalizada::placeholder { color: #888; }
 
   .contador-mensagem {
     width: 100%;
     box-sizing: border-box;
-
     text-align: right;
-
     margin-top: 5px;
-
     font-size: 12px;
-
     color: #999;
   }
-
-  .botao-compartilhar {
-    background: #E9D5FF;
-    color: #000;
-
-    border: 2px solid white;
-
-    margin: 20px auto 10px;
-
-    display: block;
-
-    cursor: pointer;
-
-    transition: 0.2s ease;
-  }
-
-  .botao-compartilhar:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 5px 5px 0 #fff;
-  }
-
-  /* =====================================================
-     CONTADOR DE NAMORO
-     ===================================================== */
 
   .contador-namoro {
     width: 90%;
@@ -458,11 +258,7 @@
     background-color: #333;
   }
 
-  .contador-heart {
-    color: #E9D5FF;
-    font-size: 24px;
-    animation: pulse 1.5s infinite;
-  }
+  .contador-heart { color: #E9D5FF; font-size: 24px; animation: pulse 1.5s infinite; }
 
   @keyframes pulse {
     0% { transform: scale(1); }
@@ -470,12 +266,7 @@
     100% { transform: scale(1); }
   }
 
-  .contador-dias-numero {
-    font-size: 22px;
-    color: white;
-    margin-bottom: 30px;
-    font-weight: bold;
-  }
+  .contador-dias-numero { font-size: 22px; color: white; margin-bottom: 30px; font-weight: bold; }
 
   .contador-progresso-container {
     width: 100%;
@@ -512,142 +303,62 @@
     font-weight: bold;
   }
 
-  /* Ajustes Mobile do Contador */
   @media (max-width: 768px) {
     .contador-namoro {
       margin: 40px auto 30px;
       padding: 35px 20px;
       box-shadow: 5px 5px 0px #E9D5FF;
     }
-    .contador-avatar {
-      width: 70px;
-      height: 70px;
-    }
-    .contador-dias-numero {
-      font-size: 18px;
-    }
+    .contador-avatar { width: 70px; height: 70px; }
+    .contador-dias-numero { font-size: 18px; }
   }
 </style>
 
-
 <body class="bg-[#0a0a0a] text-white mt-2 p-3">
 
-  <!-- Header -->
-
   <center>
-
-    <div class="">
-
+    <div>
       <button id="theme-toggle" class="p-2 rounded-md h transition flex items-center justify-center">
-
-        <svg id="icon-moon"
-          xmlns="http://www.w3.org/2000/svg"
-          class="text-black h-6 w-6 hidden"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor">
-
-          <path stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
-
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="text-black h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
         </svg>
-
-
-        <svg id="icon-sun"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor">
-
-          <path stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 3v2m0 14v2m9-9h2m-18 0H3m15.364-6.364l1.414 1.414M4.222 19.778l1.414-1.414M19.778 19.778l-1.414-1.414M4.222 4.222l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
-
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h2m-18 0H3m15.364-6.364l1.414 1.414M4.222 19.778l1.414-1.414M19.778 19.778l-1.414-1.414M4.222 4.222l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
         </svg>
-
       </button>
-
     </div>
-
   </center>
 
-
   <div class="flex flex-col md:flex-row">
-
     <div class="flex flex-col md:flex-row">
-
       <div class="md:w-1/4 border-r border-gray-300 dark:border-transparent px-4 py-4">
-
         <ul class="flex flex-row md:flex-col items-center justify-center md:items-start md:justify-start gap-12 text-sm">
-
           <li class="custom-text underline">
-
             <a href="./mark/text.html">
-
-              <svg xmlns="http://www.w3.org/2000/svg"
-                height="40px"
-                viewBox="0 -960 960 960"
-                width="40px"
-                fill="#E9D5FF">
-
+              <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#E9D5FF">
                 <path d="M319.33-246.67h321.34v-66.66H319.33v66.66Zm0-166.66h321.34V-480H319.33v66.67ZM226.67-80q-27 0-46.84-19.83Q160-119.67 160-146.67v-666.66q0-27 19.83-46.84Q199.67-880 226.67-880H574l226 226v507.33q0 27-19.83 46.84Q760.33-80 733.33-80H226.67Zm314-542.67v-190.66h-314v666.66h506.66v-476H540.67Zm-314-190.66v190.66-190.66 666.66-666.66Z"/>
-
               </svg>
-
             </a>
-
           </li>
-
-
           <li class="custom-text underline">
-
             <a href="./mark/photos.html">
-
-              <svg xmlns="http://www.w3.org/2000/svg"
-                height="40px"
-                viewBox="0 -960 960 960"
-                width="40px"
-                fill="#E9D5FF">
-
+              <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#E9D5FF">
                 <path d="M350-384.67h394l-130.67-174-99.33 130-66-84.66-98 128.66Zm-70 171.34q-27 0-46.83-19.84Q213.33-253 213.33-280v-533.33q0-27 19.84-46.84Q253-880 280-880h533.33q27 0 46.84 19.83Q880-840.33 880-813.33V-280q0 27-19.83 46.83-19.84 19.84-46.84 19.84H280Zm0-66.67h533.33v-533.33H280V-280ZM146.67-80q-27 0-46.84-19.83Q80-119.67 80-146.67v-600h66.67v600h600V-80h-600ZM280-813.33V-280v-533.33Z"/>
-
               </svg>
-
             </a>
-
           </li>
-
         </ul>
-
       </div>
-
-
     </div>
-
-
   </div>
 
-
-  <!-- =====================================================
-       CONTADOR DE NAMORO
-       ===================================================== -->
   <section class="contador-namoro">
     <div class="contador-avatars">
-      <!-- SUBSTITUA O SRC ABAIXO PELA SUA FOTO -->
       <img src="img/metadinhahomem.png" alt="Foto 1" class="contador-avatar">
-      
       <div class="contador-heart">❤️</div>
-      
-      <!-- SUBSTITUA O SRC ABAIXO PELA FOTO DELA -->
       <img src="img/metadinhamulher.png" alt="Foto 2" class="contador-avatar">
     </div>
-
     <div class="contador-dias-numero" id="days-count">0 dias</div>
-
     <div class="contador-progresso-container">
       <div class="contador-progresso-barra" id="progress-bar" style="width: 0%;"></div>
     </div>
@@ -655,188 +366,63 @@
       <span>Começo</span>
       <span id="next-milestone">100 Dias</span>
     </div>
-
     <div class="contador-tempo-total" id="full-date">Juntos há 0 meses e 0 dias</div>
   </section>
 
-
-  <!-- =====================================================
-       PEDIDO DE NAMORO
-       ===================================================== -->
-
   <section class="pedido-namoro">
-
-    <div class="pedido-numero">
-      [ ISA ]
-    </div>
-
-    <h1 class="pedido-titulo">
-      TENHO UMA PERGUNTA...
-    </h1>
-
+    <div class="pedido-numero">[ Heloisa ]</div>
+    <h1 class="pedido-titulo">TENHO UMA PERGUNTA...</h1>
     <p class="pedido-texto">
-      Mesmo que a gente não se conheça a muito tempo, esse tempo que a gente ta junto eu to muito feliz e você ta sendo importante pra mim cada dia mais, eu já te amo tanto que você nem imagina.<br> <br>
+      Mesmo que a gente não se conheça a muito tempo, esse tempo que a gente ta junto eu to muito feliz e você ta sendo importante pra mim cada dia mais, eu já te amo tanto que você nem imagina.<br><br>
       Eu sei que eu já te pedi em namoro por mensagem (vou continuar te pedindo todos os dias), mas eu sinto que não foi o suficiente sabe, que deveria ter um pedido <br> mais organizado e bonitinho,
       por isso eu tenho uma pergunta pra você:
     </p>
-
-    <div class="pedido-pergunta">
-      VOCÊ ACEITA NAMORAR COMIGO?
-    </div>
-
-
-    <!-- BOTOES -->
+    <div class="pedido-pergunta">VOCÊ ACEITA NAMORAR COMIGO?</div>
 
     <div class="pedido-botoes" id="pedidoBotoes">
-
-      <button
-        type="button"
-        class="pedido-botao botao-sim"
-        onclick="responderSim()">
-
-        SIM
-
-      </button>
-
-
-      <button
-        type="button"
-        class="pedido-botao botao-nao"
-        onclick="responderNao()">
-
-        NAO
-
-      </button>
-
+      <button type="button" class="pedido-botao botao-sim" onclick="responderSim()">SIM</button>
+      <button type="button" class="pedido-botao botao-nao" onclick="responderNao()">NAO</button>
     </div>
 
-
-    <!-- RESULTADO -->
-
-    <div
-      class="pedido-resultado"
-      id="pedidoResultado">
-
+    <div class="pedido-resultado" id="pedidoResultado">
       <h2 id="resultadoTitulo"></h2>
-
       <p id="resultadoTexto"></p>
-
-
-      <!-- AREA QUE APARECE SOMENTE QUANDO ELA CLICAR EM SIM -->
-
-      <div
-        id="areaMensagemSim"
-        style="display: none;">
-
-        <p
-          style="
-            font-size: 15px;
-            color: #ccc;
-            margin-top: 20px;
-            margin-bottom: 10px;
-          ">
-
-
-        </p>
-
-
-        <!-- CAIXA PARA ELA ESCREVER -->
-
-        <textarea
-          id="mensagemPersonalizada"
-          class="mensagem-personalizada"
-          maxlength="500"
-          placeholder="Escreva uma mensagem para mim...  ❤️
-"></textarea>
-
-
-        <!-- CONTADOR -->
-
-        <div class="contador-mensagem">
-
-          <span id="contadorMensagem">0</span>/500
-
-        </div>
-
-
-        <!-- COMPARTILHAR -->
-
-        <button
-          type="button"
-          class="pedido-botao botao-compartilhar"
-          onclick="compartilharSim()">
-
-          💌 COMPARTILHAR COM ELE
-
-        </button>
-
+      <div id="areaMensagemSim" style="display: none;">
+        <p style="font-size: 15px; color: #ccc; margin-top: 20px; margin-bottom: 10px;"></p>
+        <textarea id="mensagemPersonalizada" class="mensagem-personalizada" maxlength="500" placeholder="Escreva uma mensagem para mim...  ❤️"></textarea>
+        <div class="contador-mensagem"><span id="contadorMensagem">0</span>/500</div>
+        <button type="button" class="pedido-botao botao-compartilhar" onclick="compartilharSim()">💌 COMPARTILHAR COM ELE</button>
       </div>
-
-
-      <!-- VOLTAR -->
-
-      <button
-        type="button"
-        class="pedido-voltar"
-        onclick="voltarPedido()">
-
-        VOLTAR
-
-      </button>
-
+      <button type="button" class="pedido-voltar" onclick="voltarPedido()">VOLTAR</button>
     </div>
-
   </section>
-
 
 </body>
 
-
-
-
 <script>
-
-  /* =====================================================
-     LÓGICA DO CONTADOR DE NAMORO
-     ===================================================== */
-  
-  // ATENÇÃO: A data está configurada para 15 de Novembro de 2026.
-  // O segundo número (10) é Novembro. O primeiro (2026) é o ano.
-  const startDate = new Date(2026, 10, 15); 
+  const startDate = new Date(2026, 10, 15);
 
   function updateCounter() {
     const now = new Date();
     const diffMs = now.getTime() - startDate.getTime();
     const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-    
-    // Atualiza o número total de dias
     document.getElementById('days-count').textContent = diffDays + ' dias';
-    
-    // Calcula a barra de progresso (a cada 100 dias)
     const progressPercentage = (diffDays % 100);
     document.getElementById('progress-bar').style.width = progressPercentage + '%';
-    
-    // Atualiza o próximo marco (ex: 100 Dias, 200 Dias)
     const nextMilestone = (Math.floor(diffDays / 100) + 1) * 100;
     document.getElementById('next-milestone').textContent = nextMilestone + ' Dias';
-    
-    // Calcula anos, meses e dias exatos
     let years = now.getFullYear() - startDate.getFullYear();
     let months = now.getMonth() - startDate.getMonth();
     let days = now.getDate() - startDate.getDate();
-    
     if (days < 0) {
       months--;
       const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
       days += lastMonth.getDate();
     }
-    
     if (months < 0) {
       years--;
       months += 12;
     }
-    
-    // Monta o texto final (corrigindo a falta dos anos na frase)
     let fullDateText = '';
     if (years > 0) {
       fullDateText = `Juntos há ${years} ${years === 1 ? 'ano' : 'anos'}, ${months} ${months === 1 ? 'mês' : 'meses'} e ${days} ${days === 1 ? 'dia' : 'dias'}`;
@@ -845,18 +431,11 @@
     } else {
       fullDateText = `Juntos há ${days} ${days === 1 ? 'dia' : 'dias'}`;
     }
-
     document.getElementById('full-date').textContent = fullDateText;
   }
 
-  // Executa a função imediatamente e depois a cada segundo
   updateCounter();
   setInterval(updateCounter, 1000);
-
-
-  /* =====================================================
-     TEMA
-     ===================================================== */
 
   const button = document.getElementById('theme-toggle');
   const html = document.documentElement;
@@ -864,302 +443,128 @@
   const iconMoon = document.getElementById('icon-moon');
 
   if (button) {
-
     button.addEventListener('click', () => {
-
       html.classList.toggle('dark');
-
       if (html.classList.contains('dark')) {
-
-        document.body.classList.add(
-          'bg-[#0a0a0a]',
-          'text-white'
-        );
-
-        document.body.classList.remove(
-          'bg-white',
-          'text-black'
-        );
-
+        document.body.classList.add('bg-[#0a0a0a]', 'text-white');
+        document.body.classList.remove('bg-white', 'text-black');
         iconSun.classList.remove('hidden');
         iconMoon.classList.add('hidden');
-
       } else {
-
-        document.body.classList.add(
-          'bg-white',
-          'text-black'
-        );
-
-        document.body.classList.remove(
-          'bg-[#0a0a0a]',
-          'text-white'
-        );
-
+        document.body.classList.add('bg-white', 'text-black');
+        document.body.classList.remove('bg-[#0a0a0a]', 'text-white');
         iconSun.classList.add('hidden');
         iconMoon.classList.remove('hidden');
-
       }
-
     });
-
   }
 
-
-  /* =====================================================
-     PEDIDO DE NAMORO
-     ===================================================== */
-
   function responderSim() {
-
     const resultado = document.getElementById('pedidoResultado');
     const titulo = document.getElementById('resultadoTitulo');
     const botoes = document.getElementById('pedidoBotoes');
     const areaMensagem = document.getElementById('areaMensagemSim');
-
     resultado.style.display = 'block';
-
-    titulo.innerText = 'EU TE AMO ISA ❤️';
-
+    titulo.innerText = 'EU TE AMO HELOISA❤️';
     botoes.style.display = 'none';
-
     areaMensagem.style.display = 'block';
-
   }
 
-
   function responderNao() {
-
     const resultado = document.getElementById('pedidoResultado');
     const titulo = document.getElementById('resultadoTitulo');
     const texto = document.getElementById('resultadoTexto');
     const botoes = document.getElementById('pedidoBotoes');
     const areaMensagem = document.getElementById('areaMensagemSim');
-
     resultado.style.display = 'block';
-
     titulo.innerText = 'VAI ACEITAR SIM.';
-
-    texto.innerText =
-      '';
-
+    texto.innerText = '';
     botoes.style.display = 'none';
-
     areaMensagem.style.display = 'none';
-
   }
-
 
   function voltarPedido() {
-
     document.getElementById('pedidoResultado').style.display = 'none';
-
     document.getElementById('pedidoBotoes').style.display = 'flex';
-
     document.getElementById('areaMensagemSim').style.display = 'none';
-
     document.getElementById('mensagemPersonalizada').value = '';
-
     document.getElementById('contadorMensagem').innerText = '0';
-
   }
 
-
-  /* =====================================================
-     CONTADOR DA MENSAGEM
-     ===================================================== */
-
-  const campoMensagem =
-    document.getElementById('mensagemPersonalizada');
-
-  const contadorMensagem =
-    document.getElementById('contadorMensagem');
+  const campoMensagem = document.getElementById('mensagemPersonalizada');
+  const contadorMensagem = document.getElementById('contadorMensagem');
 
   if (campoMensagem) {
-
     campoMensagem.addEventListener('input', function () {
-
       contadorMensagem.innerText = this.value.length;
-
     });
-
   }
-
-
-  /* =====================================================
-     COMPARTILHAR
-     ===================================================== */
 
   function compartilharSim() {
-
-    const campo =
-      document.getElementById('mensagemPersonalizada');
-
-    const mensagem =
-      campo.value.trim();
-
+    const campo = document.getElementById('mensagemPersonalizada');
+    const mensagem = campo.value.trim();
     if (!mensagem) {
-
-      alert(
-        'escreva uma mensagem antes de compartilhar ❤️'
-      );
-
+      alert('escreva uma mensagem antes de compartilhar ❤️');
       campo.focus();
-
       return;
-
     }
-
-
     const mensagemFinal = mensagem;
-
-
-    /* CELULAR / NAVEGADOR COM COMPARTILHAMENTO */
-
     if (navigator.share) {
-
-      navigator.share({
-
-        title: 'eu aceitei ❤️',
-
-        text: mensagemFinal
-
-      }).catch(function () {});
-
+      navigator.share({ title: 'eu aceitei ❤️', text: mensagemFinal }).catch(function () {});
       return;
-
     }
-
-
-    /* PC / FIREFOX / NAVEGADOR SEM SHARE */
-
     copiarMensagem(mensagemFinal);
-
   }
-
-
-  /* =====================================================
-     COPIAR MENSAGEM
-     ===================================================== */
 
   function copiarMensagem(texto) {
-
-    if (
-      navigator.clipboard &&
-      window.isSecureContext
-    ) {
-
+    if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(texto)
         .then(function () {
-
-          alert(
-            'mensagem copiada! agora e so colar no Discord ou em outro aplicativo ❤️'
-          );
-
+          alert('mensagem copiada! agora e so colar no Discord ou em outro aplicativo ❤️');
         })
         .catch(function () {
-
           copiarMensagemFallback(texto);
-
         });
-
       return;
-
     }
-
-
     copiarMensagemFallback(texto);
-
   }
 
-
   function copiarMensagemFallback(texto) {
-
-    const area =
-      document.createElement('textarea');
-
+    const area = document.createElement('textarea');
     area.value = texto;
-
     area.style.position = 'fixed';
     area.style.left = '-9999px';
     area.style.top = '0';
-
     document.body.appendChild(area);
-
     area.focus();
     area.select();
-
     try {
-
       document.execCommand('copy');
-
-      alert(
-        'mensagem copiada! agora e so colar no Discord ou em outro aplicativo ❤️'
-      );
-
+      alert('mensagem copiada! agora e so colar no Discord ou em outro aplicativo ❤️');
     } catch (erro) {
-
-      alert(
-        'nao consegui copiar automaticamente. selecione e copie a mensagem manualmente.'
-      );
-
+      alert('nao consegui copiar automaticamente. selecione e copie a mensagem manualmente.');
     }
-
     document.body.removeChild(area);
-
   }
 
-
-  /* =====================================================
-     PESQUISA ORIGINAL
-     ===================================================== */
-
-  const searchInput =
-    document.getElementById('searchInput');
-
-  const products =
-    document.querySelectorAll('.product');
+  const searchInput = document.getElementById('searchInput');
+  const products = document.querySelectorAll('.product');
 
   if (searchInput) {
-
     searchInput.addEventListener('input', () => {
-
-      const searchTerm =
-        searchInput.value.toLowerCase();
-
+      const searchTerm = searchInput.value.toLowerCase();
       products.forEach(product => {
-
-        const title =
-          product.querySelector('p.font-semibold')
-            ?.textContent
-            .toLowerCase() || '';
-
-        const description =
-          product.querySelector('p.text-xs')
-            ?.textContent
-            .toLowerCase() || '';
-
-        if (
-          title.includes(searchTerm) ||
-          description.includes(searchTerm)
-        ) {
-
+        const title = product.querySelector('p.font-semibold')?.textContent.toLowerCase() || '';
+        const description = product.querySelector('p.text-xs')?.textContent.toLowerCase() || '';
+        if (title.includes(searchTerm) || description.includes(searchTerm)) {
           product.style.display = 'block';
-
         } else {
-
           product.style.display = 'none';
-
         }
-
       });
-
     });
-
   }
-
 </script>
-
-
 
 </html>
